@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background:#4b3fbf; margin:0; padding:24px; color:#1f2937; }
+  .card { max-width:860px; margin:0 auto; background:#6a5acd; border-radius:6px; color:#fff; border:2px solid #2b2380; padding:28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+  h1 { text-align:center; text-decoration:underline; margin:0 0 8px; font-size:26px; letter-spacing:.5px; }
+  .subtitle { text-align:center; color:#e0e7ff; margin:0 0 24px; }
+  fieldset { border:1px solid #d1d5db; border-radius:10px; margin:0 0 20px; padding:18px; }
+  legend { font-weight:bold; padding:0 8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .full { grid-column:1 / -1; }
+  label { display:block; font-weight:bold; margin-bottom:6px; font-size:14px; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], textarea, select {
+    width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:15px; background:#fff;
+  }
+  input:focus, textarea:focus, select:focus { outline:2px solid #2563eb; border-color:#2563eb; }
+  .hint { font-size:12px; color:#6b7280; margin-top:4px; }
+  .options { display:flex; flex-wrap:wrap; gap:14px; }
+  .options label { font-weight:normal; display:flex; align-items:center; gap:6px; margin:0; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { border:1px solid #e5e7eb; padding:8px; text-align:left; font-size:14px; }
+  th { background:#f3f4f6; }
+  td input { border:none; padding:6px; }
+  .actions { display:flex; gap:12px; justify-content:center; margin-top:8px; }
+  button { padding:11px 28px; border:none; border-radius:8px; font-size:15px; cursor:pointer; }
+  button[type="submit"] { background:#2563eb; color:#fff; }
+  button[type="submit"]:hover { background:#1d4ed8; }
+  button[type="reset"] { background:#e5e7eb; color:#111827; }
+  .message { display:none; margin-top:18px; padding:14px; border-radius:8px; background:#ecfdf5; border:1px solid #10b981; color:#065f46; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } body { padding:12px; } .card { padding:18px; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>STUDENT REGISTRATION FORM</h1>
+  <p class="subtitle">Fill in your details carefully. Fields marked * are required.</p>
+
+  <form id="registrationForm" novalidate>
+    <fieldset>
+      <legend>Personal Information</legend>
+      <div class="grid">
+        <div>
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" name="firstName" maxlength="30" pattern="[A-Za-z ]+" placeholder="e.g. Sumyan" required>
+          <p class="hint">Max 30 characters, letters only (a-z, A-Z).</p>
+        </div>
+        <div>
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" name="lastName" maxlength="30" pattern="[A-Za-z ]+" placeholder="e.g. Safdar" required>
+          <p class="hint">Max 30 characters, letters only (a-z, A-Z).</p>
+        </div>
+        <div>
+          <label for="dob">Date of Birth *</label>
+          <div style="display:flex;gap:8px">
+            <select id="dobDay" name="dobDay" aria-label="Day" required><option value="">Day:</option></select>
+            <select id="dobMonth" name="dobMonth" aria-label="Month" required><option value="">Month:</option></select>
+            <select id="dobYear" name="dobYear" aria-label="Year" required><option value="">Year:</option></select>
+          </div>
+        </div>
+        <div>
+          <label for="email">Email ID *</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+        <div>
+          <label for="mobile">Mobile No *</label>
+          <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+          <p class="hint">10 digits only.</p>
+        </div>
+        <div>
+          <label>Gender *</label>
+          <div class="options" role="radiogroup" aria-label="Gender">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+          </div>
+        </div>
+        <div class="full">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" placeholder="House, street, area"></textarea>
+        </div>
+        <div>
+          <label for="city">City *</label>
+          <input type="text" id="city" name="city" maxlength="30" pattern="[A-Za-z ]+" required>
+          <p class="hint">Max 30 characters, letters only.</p>
+        </div>
+        <div>
+          <label for="pin">PIN Code</label>
+          <input type="text" id="pin" name="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code">
+          <p class="hint">6 digit number.</p>
+        </div>
+        <div>
+          <label for="state">State / Province</label>
+          <input type="text" id="state" name="state" maxlength="30" placeholder="e.g. Punjab">
+          <p class="hint">Max 30 characters.</p>
+        </div>
+        <div>
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" value="India" readonly>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hobbies</legend>
+      <div class="options">
+        <label><input type="checkbox" name="hobbies" value="Drawing"> Drawing</label>
+        <label><input type="checkbox" name="hobbies" value="Singing"> Singing</label>
+        <label><input type="checkbox" name="hobbies" value="Dancing"> Dancing</label>
+        <label><input type="checkbox" name="hobbies" value="Sketching"> Sketching</label>
+        <label><input type="checkbox" name="hobbies" value="Others"> Others</label> <input type="text" name="otherHobby" placeholder="Specify" style="width:180px">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Qualification</legend>
+      <table>
+        <thead>
+          <tr><th>Level</th><th>Board / University</th><th>Percentage</th><th>Year of Passing</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Class X</td>
+            <td><input type="text" name="classXBoard" maxlength="30" placeholder="Board"></td>
+            <td><input type="number" name="classXPercentage" min="0" max="100" step="0.01" placeholder="%"></td>
+            <td><input type="number" name="classXYear" min="1950" max="2100" placeholder="Year"></td>
+          </tr>
+          <tr>
+            <td>2. Class XII</td>
+            <td><input type="text" name="classXIIBoard" maxlength="30" placeholder="Board"></td>
+            <td><input type="number" name="classXIIPercentage" min="0" max="100" step="0.01" placeholder="%"></td>
+            <td><input type="number" name="classXIIYear" min="1950" max="2100" placeholder="Year"></td>
+          </tr>
+          <tr>
+            <td>3. Graduation</td>
+            <td><input type="text" name="graduationBoard" maxlength="30" placeholder="University"></td>
+            <td><input type="number" name="graduationPercentage" min="0" max="100" step="0.01" placeholder="%"></td>
+            <td><input type="number" name="graduationYear" min="1950" max="2100" placeholder="Year"></td>
+          </tr>
+          <tr>
+            <td>4. Masters</td>
+            <td><input type="text" name="mastersBoard" maxlength="30" placeholder="University"></td>
+            <td><input type="number" name="mastersPercentage" min="0" max="100" step="0.01" placeholder="%"></td>
+            <td><input type="number" name="mastersYear" min="1950" max="2100" placeholder="Year"></td>
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>Courses Applied For *</legend>
+      <div class="options" role="radiogroup" aria-label="Courses applied for">
+        <label><input type="radio" name="course" value="BCA" required> BCA</label>
+        <label><input type="radio" name="course" value="B.Com"> B.Com</label>
+        <label><input type="radio" name="course" value="B.Sc"> B.Sc</label>
+        <label><input type="radio" name="course" value="B.A"> B.A</label>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </div>
+    <div class="message" id="successMessage" role="status"></div>
+  </form>
+</main>
+
+<script>
+  const form = document.getElementById('registrationForm');
+  const message = document.getElementById('successMessage');
+  // Do not allow a future date of birth.
+  const daySel=document.getElementById('dobDay'), monthSel=document.getElementById('dobMonth'), yearSel=document.getElementById('dobYear');
+  for(let d=1;d<=31;d++) daySel.add(new Option(d,d));
+  ['January','February','March','April','May','June','July','August','September','October','November','December'].forEach((m,i)=>monthSel.add(new Option(m,i+1)));
+  const thisYear=new Date().getFullYear();
+  for(let y=thisYear;y>=1950;y--) yearSel.add(new Option(y,y));
+  // Keep mobile and PIN numeric while typing.
+  ['mobile', 'pin'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function (e) {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const name = document.getElementById('firstName').value.trim();
+    const course = form.querySelector('input[name="course"]:checked').value;
+    message.textContent = 'Thank you, ' + name + '! Your registration for ' + course + ' has been submitted successfully.';
+    message.style.display = 'block';
+    message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  form.addEventListener('reset', function () { message.style.display = 'none'; });
+</script>
+</body>
+</html>
